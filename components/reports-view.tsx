@@ -1,6 +1,6 @@
-'use client'
+"use client";
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState } from "react";
 import {
   PieChart,
   Pie,
@@ -11,67 +11,68 @@ import {
   XAxis,
   YAxis,
   Tooltip,
-} from 'recharts'
-import { ArrowDownLeft, ArrowUpRight } from 'lucide-react'
-import { transactions, getCategory, type CategoryId } from '@/lib/data'
-import { formatBRL } from '@/lib/format'
-import { cn } from '@/lib/utils'
+} from "recharts";
+import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
+import { transactions, getCategory, type CategoryId } from "@/lib/data";
+import { formatBRL } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import { GlassContainer } from "./ui/glass-container";
 
-type Period = 'mes-atual' | 'mes-anterior' | '3-meses' | 'personalizado'
+type Period = "mes-atual" | "mes-anterior" | "3-meses" | "personalizado";
 
 const periods: { id: Period; label: string }[] = [
-  { id: 'mes-atual', label: 'Mês atual' },
-  { id: 'mes-anterior', label: 'Mês anterior' },
-  { id: '3-meses', label: 'Últimos 3 meses' },
-  { id: 'personalizado', label: 'Personalizado' },
-]
+  { id: "mes-atual", label: "Mês atual" },
+  { id: "mes-anterior", label: "Mês anterior" },
+  { id: "3-meses", label: "Últimos 3 meses" },
+  { id: "personalizado", label: "Personalizado" },
+];
 
 function inPeriod(date: string, period: Period, from: string, to: string) {
-  if (period === 'mes-atual') return date.startsWith('2026-07')
-  if (period === 'mes-anterior') return date.startsWith('2026-06')
-  if (period === '3-meses') return date >= '2026-05-01'
-  return date >= from && date <= to
+  if (period === "mes-atual") return date.startsWith("2026-07");
+  if (period === "mes-anterior") return date.startsWith("2026-06");
+  if (period === "3-meses") return date >= "2026-05-01";
+  return date >= from && date <= to;
 }
 
 export function ReportsView() {
-  const [period, setPeriod] = useState<Period>('mes-atual')
-  const [from, setFrom] = useState('2026-06-01')
-  const [to, setTo] = useState('2026-07-10')
+  const [period, setPeriod] = useState<Period>("mes-atual");
+  const [from, setFrom] = useState("2026-06-01");
+  const [to, setTo] = useState("2026-07-10");
 
   const filtered = useMemo(
     () => transactions.filter((t) => inPeriod(t.date, period, from, to)),
     [period, from, to],
-  )
+  );
 
   const totalIncome = filtered
     .filter((t) => t.amount > 0)
-    .reduce((s, t) => s + t.amount, 0)
+    .reduce((s, t) => s + t.amount, 0);
   const totalExpense = filtered
     .filter((t) => t.amount < 0)
-    .reduce((s, t) => s + Math.abs(t.amount), 0)
+    .reduce((s, t) => s + Math.abs(t.amount), 0);
 
   const byCategory = useMemo(() => {
-    const map = new Map<CategoryId, number>()
+    const map = new Map<CategoryId, number>();
     for (const t of filtered) {
-      if (t.amount >= 0) continue
-      map.set(t.categoryId, (map.get(t.categoryId) ?? 0) + Math.abs(t.amount))
+      if (t.amount >= 0) continue;
+      map.set(t.categoryId, (map.get(t.categoryId) ?? 0) + Math.abs(t.amount));
     }
     return Array.from(map.entries())
       .map(([id, value]) => {
-        const cat = getCategory(id)
-        return { name: cat.name, value, color: cat.color }
+        const cat = getCategory(id);
+        return { name: cat.name, value, color: cat.color };
       })
-      .sort((a, b) => b.value - a.value)
-  }, [filtered])
+      .sort((a, b) => b.value - a.value);
+  }, [filtered]);
 
   const monthly = useMemo(() => {
     const months = [
-      { key: '2026-05', label: 'Mai' },
-      { key: '2026-06', label: 'Jun' },
-      { key: '2026-07', label: 'Jul' },
-    ]
+      { key: "2026-05", label: "Mai" },
+      { key: "2026-06", label: "Jun" },
+      { key: "2026-07", label: "Jul" },
+    ];
     return months.map((m) => {
-      const items = transactions.filter((t) => t.date.startsWith(m.key))
+      const items = transactions.filter((t) => t.date.startsWith(m.key));
       return {
         month: m.label,
         receitas: items
@@ -80,9 +81,9 @@ export function ReportsView() {
         despesas: items
           .filter((t) => t.amount < 0)
           .reduce((s, t) => s + Math.abs(t.amount), 0),
-      }
-    })
-  }, [])
+      };
+    });
+  }, []);
 
   return (
     <div className="flex flex-col gap-5 px-5 pt-2 pb-4">
@@ -94,10 +95,10 @@ export function ReportsView() {
             onClick={() => setPeriod(p.id)}
             aria-pressed={period === p.id}
             className={cn(
-              'shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
+              "shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
               period === p.id
-                ? 'bg-primary text-primary-foreground'
-                : 'bg-secondary text-muted-foreground hover:text-foreground',
+                ? "bg-primary text-primary-foreground"
+                : "bg-secondary text-muted-foreground hover:text-foreground",
             )}
           >
             {p.label}
@@ -105,7 +106,7 @@ export function ReportsView() {
         ))}
       </div>
 
-      {period === 'personalizado' && (
+      {period === "personalizado" && (
         <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4">
           <div className="flex flex-1 flex-col gap-1">
             <label htmlFor="from" className="text-xs text-muted-foreground">
@@ -135,30 +136,33 @@ export function ReportsView() {
       )}
 
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-border bg-card p-4">
+        <GlassContainer className="flex items-center p-4">
           <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-            <ArrowUpRight className="size-3.5 text-positive" aria-hidden="true" />
+            <ArrowUpRight
+              className="size-3.5 text-positive"
+              aria-hidden="true"
+            />
             Recebido
           </span>
           <p className="mt-1 text-lg font-bold tabular-nums text-positive">
             {formatBRL(totalIncome)}
           </p>
-        </div>
-        <div className="rounded-2xl border border-border bg-card p-4">
+        </GlassContainer>
+        <GlassContainer className="flex items-center p-4">
           <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-            <ArrowDownLeft className="size-3.5 text-negative" aria-hidden="true" />
+            <ArrowDownLeft
+              className="size-3.5 text-negative"
+              aria-hidden="true"
+            />
             Gasto
           </span>
           <p className="mt-1 text-lg font-bold tabular-nums text-negative">
             {formatBRL(totalExpense)}
           </p>
-        </div>
+        </GlassContainer>
       </div>
 
-      <section
-        aria-label="Gastos por categoria"
-        className="rounded-2xl border border-border bg-card p-4"
-      >
+      <GlassContainer aria-label="Gastos por categoria" className="p-4">
         <h2 className="text-sm font-semibold">Gastos por categoria</h2>
         {byCategory.length === 0 ? (
           <p className="py-10 text-center text-sm text-muted-foreground">
@@ -216,12 +220,9 @@ export function ReportsView() {
             </ul>
           </>
         )}
-      </section>
+      </GlassContainer>
 
-      <section
-        aria-label="Receitas vs despesas por mês"
-        className="rounded-2xl border border-border bg-card p-4"
-      >
+      <GlassContainer className="p-4">
         <h2 className="text-sm font-semibold">Receitas vs despesas</h2>
         <div className="mt-3 h-52 w-full">
           <ResponsiveContainer width="100%" height="100%">
@@ -230,20 +231,20 @@ export function ReportsView() {
                 dataKey="month"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
+                tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
               />
               <YAxis hide />
               <Tooltip
-                cursor={{ fill: 'var(--secondary)' }}
+                cursor={{ fill: "var(--secondary)" }}
                 formatter={(value: number | string, name: string) => [
                   formatBRL(Number(value)),
-                  name === 'receitas' ? 'Receitas' : 'Despesas',
+                  name === "receitas" ? "Receitas" : "Despesas",
                 ]}
                 contentStyle={{
-                  backgroundColor: 'var(--popover)',
-                  border: '1px solid var(--border)',
+                  backgroundColor: "var(--popover)",
+                  border: "1px solid var(--border)",
                   borderRadius: 12,
-                  color: 'var(--popover-foreground)',
+                  color: "var(--popover-foreground)",
                   fontSize: 12,
                 }}
               />
@@ -276,7 +277,7 @@ export function ReportsView() {
             Despesas
           </span>
         </div>
-      </section>
+      </GlassContainer>
     </div>
-  )
+  );
 }

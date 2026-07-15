@@ -28,7 +28,7 @@ export function GlassAccountCard({ account }: { account: Account }) {
       {/* Inner highlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-px rounded-[15px]"
+        className="pointer-events-none absolute inset-px rounded-[26px]"
         style={{
           boxShadow: `
             inset 0 1px 0 rgba(255,255,255,.18),

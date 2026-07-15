@@ -10,7 +10,7 @@ export function GlassTransactionsContainer({
     <TransactionItem key={tr.id} transaction={tr} />
   ));
   return (
-    <div className="relative overflow-hidden rounded-2xl">
+    <div className="relative block w-full overflow-hidden rounded-2xl">
       {/* Glass body */}
       <div
         aria-hidden="true"
@@ -26,7 +26,7 @@ export function GlassTransactionsContainer({
       {/* Inner highlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-px rounded-[15px]"
+        className="pointer-events-none absolute inset-px rounded-[26px]"
         style={{
           boxShadow: `
             inset 0 1px 0 rgba(255,255,255,.18),
@@ -45,15 +45,15 @@ export function GlassTransactionsContainer({
           background: `
             radial-gradient(circle at top left,
               rgba(255,255,255,.10),
-              transparent 28%),
+              transparent 15%),
 
             radial-gradient(circle at top right,
               rgba(255,255,255,.06),
-              transparent 24%),
+              transparent 15%),
 
             radial-gradient(circle at bottom left,
               rgba(255,255,255,.04),
-              transparent 28%),
+              transparent 24%),
 
             radial-gradient(circle at bottom right,
               rgba(255,255,255,.08),
@@ -68,11 +68,11 @@ export function GlassTransactionsContainer({
         className="pointer-events-none absolute inset-0 rounded-2xl"
         style={{
           background:
-            "linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0) 45%)",
+            'linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0) 45%)',
         }}
       />
 
-      <div className="relative flex flex-col items-center gap-1 p-4">
+      <div className="relative flex w-full flex-col gap-1 p-1">
         {transactionsList}
       </div>
     </div>

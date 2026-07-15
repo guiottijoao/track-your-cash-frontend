@@ -18,7 +18,7 @@ export function TransactionItem({
   return (
     <Link
       href={`/transactions/${transaction.id}`}
-      className="flex items-center w-100 gap-3 rounded-xl px-4  py-3 transition-colors hover:bg-secondary/60"
+      className="flex w-full items-center gap-3 rounded-xl px-4 py-3 transition-colors hover:bg-secondary/60"
     >
       <CategoryIcon categoryId={transaction.categoryId} />
       <div className="min-w-0 flex-1">

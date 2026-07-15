@@ -1,33 +1,33 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { KeyRound, Eye, EyeOff, CheckCircle2 } from 'lucide-react'
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { KeyRound, Eye, EyeOff, CheckCircle2 } from "lucide-react";
+import { Button } from "./ui/button";
 
 export function ApiKeyForm() {
-  const router = useRouter()
-  const [key, setKey] = useState('')
-  const [visible, setVisible] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [saved, setSaved] = useState(false)
+  const router = useRouter();
+  const [key, setKey] = useState("");
+  const [visible, setVisible] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
 
   function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    if (!key.startsWith('sk-') || key.length < 12) {
-      setError('A chave deve começar com "sk-" e ter pelo menos 12 caracteres.')
-      return
+    e.preventDefault();
+    if (!key.startsWith("sk-") || key.length < 12) {
+      setError(
+        'A chave deve começar com "sk-" e ter pelo menos 12 caracteres.',
+      );
+      return;
     }
-    setError(null)
-    setSaved(true)
-    setTimeout(() => router.push('/'), 900)
+    setError(null);
+    setSaved(true);
+    setTimeout(() => router.push("/"), 900);
   }
 
   return (
     <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-3">
-      <label
-        htmlFor="api-key"
-        className="text-sm font-medium text-foreground"
-      >
+      <label htmlFor="api-key" className="text-sm font-medium text-foreground">
         Chave de API do Pierre Finance
       </label>
       <div className="relative">
@@ -37,24 +37,24 @@ export function ApiKeyForm() {
         />
         <input
           id="api-key"
-          type={visible ? 'text' : 'password'}
+          type={visible ? "text" : "password"}
           inputMode="text"
           autoComplete="off"
           spellCheck={false}
           placeholder="sk-..."
           value={key}
           onChange={(e) => {
-            setKey(e.target.value)
-            setError(null)
+            setKey(e.target.value);
+            setError(null);
           }}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? 'api-key-error' : undefined}
+          aria-describedby={error ? "api-key-error" : undefined}
           className="h-12 w-full rounded-xl border border-input bg-card pl-10 pr-11 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
         />
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
-          aria-label={visible ? 'Ocultar chave' : 'Mostrar chave'}
+          aria-label={visible ? "Ocultar chave" : "Mostrar chave"}
           className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
         >
           {visible ? (
@@ -69,10 +69,10 @@ export function ApiKeyForm() {
           {error}
         </p>
       )}
-      <button
+      <Button
         type="submit"
         disabled={saved}
-        className="mt-1 flex h-12 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-70"
+        className="mt-1 h-12 rounded-xl font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-70"
       >
         {saved ? (
           <>
@@ -80,9 +80,9 @@ export function ApiKeyForm() {
             Chave salva!
           </>
         ) : (
-          'Salvar e continuar'
+          "Salvar e continuar"
         )}
-      </button>
+      </Button>
     </form>
-  )
+  );
 }
